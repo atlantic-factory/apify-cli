@@ -131,11 +131,6 @@ export class ActorsInfoCommand extends ApifyCommand<typeof ActorsInfoCommand> {
 			taggedBuild.build = buildData;
 		}
 
-		if (json) {
-			printJsonToStdout(actorInfo);
-			return;
-		}
-
 		if (readme || input) {
 			const build = await getDefaultBuild(client, ctx.id, actorInfo.taggedBuilds?.latest?.build);
 
@@ -163,6 +158,11 @@ export class ActorsInfoCommand extends ApifyCommand<typeof ActorsInfoCommand> {
 			}
 
 			simpleLog({ message: build.inputSchema, stdout: true });
+			return;
+		}
+
+		if (json) {
+			printJsonToStdout(actorInfo);
 			return;
 		}
 

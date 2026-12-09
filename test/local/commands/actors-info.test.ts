@@ -87,6 +87,35 @@ describe('apify actors info', () => {
 		expect(logMessages.log.join('\n')).toBe(defaultBuild.inputSchema);
 	});
 
+	it('prints only the input schema when --json is passed with --input', async () => {
+		mockGetLoggedClientOrThrow.mockResolvedValue(
+			fakeClient({
+				taggedBuilds: { 'version-1': { buildId: 'b1', buildNumber: '1.0.30' } },
+				defaultBuildResult: defaultBuild,
+			}),
+		);
+		await testRunCommand(ActorsInfoCommand, {
+			args_actorId: 'someone-else/some-actor',
+			flags_input: true,
+			flags_json: true,
+		});
+		expect(logMessages.error).toEqual([]);
+		expect(logMessages.log.join('\n')).toBe(defaultBuild.inputSchema);
+	});
+	it('prints only the README when --json is passed with --readme', async () => {
+		mockGetLoggedClientOrThrow.mockResolvedValue(
+			fakeClient({
+				taggedBuilds: { 'version-1': { buildId: 'b1', buildNumber: '1.0.30' } },
+				defaultBuildResult: defaultBuild,
+			}),
+		);
+		await testRunCommand(ActorsInfoCommand, {
+			args_actorId: 'someone-else/some-actor',
+			flags_readme: true,
+			flags_json: true,
+		});
+		expect(logMessages.log.join('\n')).toBe(defaultBuild.readme);
+	});
 	it('prefers the default build README over the latest tag', async () => {
 		mockGetLoggedClientOrThrow.mockResolvedValue(
 			fakeClient({
